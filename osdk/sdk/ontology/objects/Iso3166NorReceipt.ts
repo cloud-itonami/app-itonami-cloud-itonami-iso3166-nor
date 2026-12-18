@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryPhase } from './MarketEntryPhase.js';
-import type { GovernanceRecord } from './GovernanceRecord.js';
-import type { ComplianceOperation } from './ComplianceOperation.js';
+import type { Iso3166NorSchemeEntry } from './Iso3166NorSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegistryRecord {
+export namespace Iso3166NorReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentPhaseCode'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOrgnrVerified'
-    | 'orgName'
-    | 'orgNumber'
-    | 'registrationDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly currentPhase: MarketEntryPhase.ObjectSet;
-    readonly governanceDecisions: $SingleLinkAccessor<GovernanceRecord>;
-    readonly operations: $SingleLinkAccessor<ComplianceOperation>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166NorSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,21 +52,9 @@ export namespace RegistryRecord {
     /**
      *   property status: active
      *
-     *   display name: 'CurrentPhaseCode'
-     */
-    readonly currentPhaseCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -78,27 +70,39 @@ export namespace RegistryRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsOrgnrVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isOrgnrVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrgName'
+     *   display name: 'ReceiptId'
      */
-    readonly orgName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OrgNumber'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly orgNumber: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'RootCid'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,38 +115,44 @@ export namespace RegistryRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegistryRecord, RegistryRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166NorReceipt, Iso3166NorReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegistryRecord.Props = keyof RegistryRecord.Props,
-  > = $Osdk.Instance<RegistryRecord, OPTIONS, K>;
+    K extends keyof Iso3166NorReceipt.Props = keyof Iso3166NorReceipt.Props,
+  > = $Osdk.Instance<Iso3166NorReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegistryRecord.Props = keyof RegistryRecord.Props,
+    K extends keyof Iso3166NorReceipt.Props = keyof Iso3166NorReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegistryRecord extends $ObjectTypeDefinition {
+export interface Iso3166NorReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegistryRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166NorReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegistryRecord.ObjectSet;
-    props: RegistryRecord.Props;
-    linksType: RegistryRecord.Links;
-    strictProps: RegistryRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RegistryRecord';
-    description: 'An entity registration record in the market-entry registry (src/marketentry/registry.cljk) tracking organizations seeking public-sector procurement access.';
-    displayName: 'Registry Record';
+    objectSet: Iso3166NorReceipt.ObjectSet;
+    props: Iso3166NorReceipt.Props;
+    linksType: Iso3166NorReceipt.Links;
+    strictProps: Iso3166NorReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166NorReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-NOR.';
+    displayName: 'ISO3166-NOR Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,20 +160,24 @@ export interface RegistryRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      currentPhase: $ObjectMetadata.Link<MarketEntryPhase, true>;
-      governanceDecisions: $ObjectMetadata.Link<GovernanceRecord, false>;
-      operations: $ObjectMetadata.Link<ComplianceOperation, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166NorSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,21 +187,9 @@ export interface RegistryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CurrentPhaseCode'
-       */
-      currentPhaseCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,27 +205,39 @@ export interface RegistryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOrgnrVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isOrgnrVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrgName'
+       *   display name: 'ReceiptId'
        */
-      orgName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrgNumber'
+       *   display name: 'RepositoryAnchorId'
        */
-      orgNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'RootCid'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,22 +250,28 @@ export interface RegistryRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RegistryRecord';
+    rid: 'ri.Iso3166NorReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegistryRecord = {
+export const Iso3166NorReceipt = {
   type: 'object',
-  apiName: 'RegistryRecord',
+  apiName: 'Iso3166NorReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegistryRecord',
+    rid: 'ri.Iso3166NorReceipt',
   },
-} satisfies RegistryRecord & { internalDoNotUseMetadata: { rid: string } } as RegistryRecord;
+} satisfies Iso3166NorReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166NorReceipt;
